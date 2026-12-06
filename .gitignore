@@ -1,0 +1,16 @@
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+
+# Rust
+cli/target/
+
+# Local secrets: salt records never belong in git
+.twofold/
+**/.twofold/
+.env
+
+# Web
+web/node_modules/
+web/dist/

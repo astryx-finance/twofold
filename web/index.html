@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Twofold: withdrawals with two factors</title>
+    <meta name="description" content="Non-custodial hash-commitment vault for Robinhood Chain with a local-first Rust CLI. Open source, MIT, not audited." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-in">
+        <a class="brand" href="#top" aria-label="Twofold home"><img src="/logo.svg" alt="" width="30" height="30" /><span>twofold</span></a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#flow">How it works</a>
+          <a href="#pillars">Product</a>
+          <a href="#commands">CLI</a>
+          <a href="https://github.com/twofold-vault/twofold#readme" target="_blank" rel="noopener">Docs</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav-act">
+          <a class="btn-ghost" href="https://github.com/twofold-vault/twofold" target="_blank" rel="noopener">Source</a>
+          <a class="btn-pill" href="#" data-pons-link aria-disabled="true">Buy on Pons</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ============================================================ hero -->
+      <section class="hero">
+        <div class="halo" aria-hidden="true"></div>
+        <div class="hero-in">
+          <h1>Withdraw with two factors.<span>Effortlessly.</span></h1>
+          <p class="sub">Twofold is the vault that asks for your key and a secret only your machine knows, without a server in between.</p>
+
+          <div class="cmd" data-cmd>
+            <div class="cmd-body">
+              <label class="cmd-label" for="cmd-addr">Check a wallet before you sign</label>
+              <input id="cmd-addr" class="cmd-input" type="text" spellcheck="false" autocomplete="off" placeholder="Paste your wallet address (0x…)" data-cmd-addr />
+              <pre class="cmd-out" data-cmd-out>$ twofold status --vault 0xC7FcF9965eed6E36b9E3E70C33C976e381d41B37 --depositor &lt;YOUR_ADDRESS&gt;</pre>
+            </div>
+            <div class="cmd-tools">
+              <span class="chip-i" title="Terminal command"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 5 6.5 8l-3 3M8 11.5h4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="chip-t">read-only</span>
+              <span class="cmd-hint" data-cmd-hint></span>
+              <button type="button" class="cmd-copy" data-cmd-copy aria-label="Copy command"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 10V4a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+              <a class="cmd-go" href="https://github.com/twofold-vault/twofold#checking-state-on-chain" target="_blank" rel="noopener" aria-label="How status works"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <div class="cmd-foot">
+              <span>Built in your browser, nothing is sent. Run it locally.</span>
+            </div>
+          </div>
+
+          <div class="ca">
+            <span class="ca-k">CA</span>
+            <code id="token-ca" data-ca-value>TBA</code>
+            <button type="button" data-copy-target="token-ca" data-ca-copy disabled><span data-label>Copy</span></button>
+          </div>
+
+          <ul class="nets" data-logos aria-label="Supported networks"></ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ flow: request → record → result -->
+      <section class="flow" id="flow" aria-label="How a withdrawal is prepared">
+        <div class="flow-in">
+          <ul class="asks" data-asks>
+            <li data-ask="0">Commit 1 ETH to 0x…B0b0 for my next withdrawal</li>
+            <li data-ask="1">Check my record before I sign</li>
+            <li data-ask="2">Prepare the withdrawal and the next record</li>
+          </ul>
+          <span class="link l1" aria-hidden="true"></span>
+          <div class="orb">
+            <div class="orb-core">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="7" width="22" height="30" rx="3" fill="#eef3ff" stroke="#2f6bff" stroke-width="1.6"/><rect x="16" y="12" width="22" height="30" rx="3" fill="#fff" stroke="#1b3f5e" stroke-width="1.6"/><path d="M21 21h12M21 26h12M21 31h8" stroke="#2f6bff" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <span class="orb-chip" data-orb-chip>record saved locally</span>
+          </div>
+          <span class="link l2" aria-hidden="true"></span>
+          <div class="outs">
+            <div class="out ghost" aria-hidden="true"><b>Record · nonce 0</b><span>commitment 0x0be1…40ab</span></div>
+            <div class="out main">
+              <b data-out-title>Record · nonce 0</b>
+              <div class="out-rows" data-out-rows>
+                <p><i class="dot d-blue"></i>commitment<em>0x0be1…40ab</em></p>
+                <p><i class="dot d-green"></i>stored at<em>.twofold/records</em></p>
+              </div>
+            </div>
+            <div class="out ghost" aria-hidden="true"><b>Record · nonce 1</b><span>commitment 0x7c3a…91fe</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ pillars -->
+      <section class="pillars" id="pillars">
+        <div class="sec-head">
+          <h2>Built on four <span>ideas</span>.</h2>
+          <p>Every rule is enforced by the contract and covered by unit, fuzz or invariant tests.</p>
+        </div>
+        <div class="bento">
+          <article class="tile t-a">
+            <div class="viz viz-local" aria-hidden="true">
+              <div class="ask-pill">✦ Commit 1 ETH to <span>0x…B0b0</span> for my next withdrawal</div>
+              <div class="dark-box">
+                <p class="faint">{ "vault": "0xC7Fc…1B37", "nonce": 0,</p>
+                <p>"commitment": "0x0be1a6…40ab",</p>
+                <p>"encrypted_salt": "argon2id · xchacha20…" }</p>
+                <div class="db-bar"><span class="chip-i sm">›_</span><span class="chip-t sm">.twofold/records</span><i></i></div>
+              </div>
+            </div>
+            <div class="tile-txt">
+              <span class="tile-ic">◎</span>
+              <h3>Local-first</h3>
+              <p>Salts come from your OS random generator and stay in a folder on your disk, optionally encrypted.</p>
+            </div>
+          </article>
+
+          <article class="tile t-b">
+            <div class="viz viz-steps" aria-hidden="true">
+              <div class="node n1"><b>announceWithdrawal</b><span>step 1 · intent hash</span></div>
+              <div class="node n2"><b>next block</b><span>intent is fixed</span></div>
+              <div class="node n3"><b>withdrawWithSecret</b><span>step 2 · reveal salt</span><ul><li>preimage matches</li><li>intent matches</li><li>nonce + 1</li></ul></div>
+              <svg class="wires" viewBox="0 0 300 220" preserveAspectRatio="none"><path d="M70 52 C 120 52, 120 98, 160 98"/><path d="M160 124 C 160 150, 110 150, 110 172"/></svg>
+            </div>
+            <div class="tile-txt">
+              <span class="tile-ic">⇢</span>
+              <h3>Two steps</h3>
+              <p>Announce, then reveal. A leaked key cannot swap the next commitment.</p>
+            </div>
+          </article>
+
+          <article class="tile t-c">
+            <div class="viz viz-signer" aria-hidden="true">
+              <ul class="orbit-row" data-signer-row></ul>
+              <div class="signer-core"><img src="/logo-light.svg" alt="" /></div>
+            </div>
+            <div class="tile-txt">
+              <span class="tile-ic">✎</span>
+              <h3>Any signer</h3>
+              <p>The CLI only prints calldata. Sign with cast, viem, ethers or a hardware wallet.</p>
+            </div>
+          </article>
+
+          <article class="tile t-d">
+            <div class="viz viz-status" aria-hidden="true">
+              <div class="toolbar"><span>+</span><span>−</span><span>⤢</span><span>⌂</span><b>Run status</b></div>
+              <div class="note-card">
+                <i class="note-ic">✓</i>
+                <div><b>Status</b><span>ready_to_withdraw: yes</span></div>
+                <svg class="cursor" viewBox="0 0 16 16"><path d="M2 1.5 13 8l-5 1.2L5.5 14z" fill="#111" stroke="#fff" stroke-width="1"/></svg>
+              </div>
+              <p class="note-sub">eth_chainId · eth_getCode · eth_call. No keys, no password.</p>
+            </div>
+            <div class="tile-txt">
+              <span class="tile-ic">◷</span>
+              <h3>Read-only status</h3>
+              <p>Check commitment, nonce, balance and any pending announcement before you spend gas.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================ commands -->
+      <section class="commands" id="commands">
+        <div class="sec-head">
+          <h2>Three <span>commands</span>.</h2>
+          <p>One binary turns a record into exact calldata. It never signs and never sends.</p>
+        </div>
+        <div class="cmds">
+          <article><span class="n">01</span><h3>commit</h3><pre>$ twofold commit --depositor 0xYOU \
+  --recipient 0x…B0b0 --amount 1e18 …</pre><p>Draws 32 random bytes, saves the record, prints the commitment.</p></article>
+          <article><span class="n">02</span><h3>encode-withdraw</h3><pre>$ twofold encode-withdraw \
+  --record r.json --next-amount 2e18 …</pre><p>Prints the announcement and the reveal, writes the next record.</p></article>
+          <article><span class="n">03</span><h3>status</h3><pre>$ twofold status --record r.json
+ready_to_withdraw: yes</pre><p>Read-only RPC. Flags stale records before they cost gas.</p></article>
+        </div>
+      </section>
+
+      <!-- ============================================================ faq -->
+      <section class="faq-sec" id="faq">
+        <div class="sec-head">
+          <h2>Before you <span>deposit</span>.</h2>
+          <p>Short answers. The README has the long ones.</p>
+        </div>
+        <div class="faq">
+          <details open><summary>What happens if I lose my record file?</summary><p>The funds behind that commitment cannot be withdrawn. There is no admin and no reset. Back up the .twofold folder offline.</p></details>
+          <details><summary>Is it safe that the salt is public after a withdrawal?</summary><p>Yes. A salt is single-use and bound to your address, nonce, vault and chain. Once mined, the vault has moved to the next commitment.</p></details>
+          <details><summary>Why two transactions per withdrawal?</summary><p>The announcement fixes the next commitment before the salt is public, so someone holding a leaked key cannot copy the salt and install their own.</p></details>
+          <details><summary>Does the CLI send transactions or hold keys?</summary><p>It never sends transactions: it prints calldata and makes read-only RPC calls. Salts and Twofold Account keys stay in a local folder on your machine, optionally password-encrypted, and nowhere else.</p></details>
+          <details><summary>What about quantum computers?</summary><p>Vault withdrawals already need a keccak256 preimage besides your key. Twofold Account (experimental, not audited) goes further: a contract wallet that accepts only one-time hash-based signatures (Winternitz) and no ECDSA. Hash functions are expected to hold up against known quantum attacks; no system can promise more than that.</p></details>
+          <details><summary>Is the contract audited?</summary><p>Not yet. It is an MVP with unit, fuzz and invariant tests. Use testnets or amounts you are prepared to lose.</p></details>
+          <details><summary>Which networks are supported?</summary><p>The vault is live on Robinhood Chain mainnet at <a href="https://robinhoodchain.blockscout.com/address/0xC7FcF9965eed6E36b9E3E70C33C976e381d41B37" target="_blank" rel="noopener">0xC7Fc…1B37</a>, with its source verified on Sourcify. Any EVM chain with the Cancun upgrade can run its own copy.</p></details>
+          <details><summary>What is the token on Pons?</summary><p>A separate asset from the vault. The vault works without it, and nothing on this page is financial advice.</p></details>
+        </div>
+      </section>
+
+      <!-- ============================================================ cta -->
+      <section class="cta">
+        <div class="halo small" aria-hidden="true"></div>
+        <h2>Your withdrawals,<span>under two factors.</span></h2>
+        <p class="sub">Build it, run the tests and read the contract before you deposit.</p>
+        <div class="cta-act">
+          <a class="btn-pill lg" href="#" data-pons-link aria-disabled="true">Buy on Pons</a>
+          <a class="btn-ghost lg" href="https://github.com/twofold-vault/twofold" target="_blank" rel="noopener">View source</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-in">
+        <a class="brand" href="#top"><img src="/logo.svg" alt="" width="26" height="26" /><span>twofold</span></a>
+        <nav class="foot-links" aria-label="Footer">
+          <div><h4>Product</h4><a href="#flow">How it works</a><a href="#pillars">Product</a><a href="#commands">CLI</a></div>
+          <div><h4>Resources</h4><a href="https://github.com/twofold-vault/twofold#readme" target="_blank" rel="noopener">README</a><a href="https://github.com/twofold-vault/twofold/tree/main/contracts/test" target="_blank" rel="noopener">Tests</a><a href="https://robinhoodchain.blockscout.com/address/0xC7FcF9965eed6E36b9E3E70C33C976e381d41B37" target="_blank" rel="noopener">Vault contract</a><a href="#faq">FAQ</a></div>
+          <div><h4>Connect</h4><a href="https://github.com/twofold-vault/twofold" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/twofold-vault/twofold/issues" target="_blank" rel="noopener">Issues</a></div>
+        </nav>
+        <p class="legal">MIT License · Not audited<br />© 2026 Twofold contributors</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
